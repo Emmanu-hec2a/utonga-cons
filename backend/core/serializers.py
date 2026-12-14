@@ -23,8 +23,9 @@ class CampaignSerializer(serializers.ModelSerializer):
 
     def get_active_donors(self, obj):
         from .models import Donation
-        # Count completed donations
-        return Donation.objects.filter(status='completed').count()
+        # Sum donors across completed donations (a record may represent a group)
+        from django.db.models import Sum
+        return Donation.objects.filter(status='completed').aggregate(n=Sum('donor_count'))['n'] or 0
 
 class RoadmapMilestoneSerializer(serializers.ModelSerializer):
     class Meta:

@@ -10,7 +10,7 @@ class CampaignAdmin(admin.ModelAdmin):
 
 @admin.register(Donation)
 class DonationAdmin(admin.ModelAdmin):
-    list_display = ('donor_name', 'amount', 'currency', 'status', 'created_at')
+    list_display = ('donor_name', 'donor_count', 'amount', 'currency', 'method', 'status', 'created_at')
     list_filter = ('status', 'method', 'provider')
     search_fields = ('donor_name', 'donor_email', 'provider_reference')
 

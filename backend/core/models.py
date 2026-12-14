@@ -26,7 +26,9 @@ class Donation(models.Model):
     provider_reference = models.CharField(max_length=255, unique=True, null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     donor_name = models.CharField(max_length=255)
-    donor_email = models.EmailField()
+    donor_email = models.EmailField(blank=True)
+    donor_count = models.PositiveIntegerField(default=1, help_text='Number of donors this record represents (use >1 for a group giving together, e.g. cash collected from a community).')
+    note = models.CharField(max_length=500, blank=True, help_text='Internal note, e.g. who collected the cash and when.')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):

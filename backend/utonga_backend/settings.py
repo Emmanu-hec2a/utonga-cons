@@ -154,7 +154,8 @@ CSRF_TRUSTED_ORIGINS = [
     'https://utonga-cons.utonga.workers.dev',
     'https://utonga-cons.up.railway.app',
     'https://utongaconservation.org',
-    'https://www.utongaconservation.org'
+    'https://www.utongaconservation.org',
+    'https://api.utongaconservation.org'
 ]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [

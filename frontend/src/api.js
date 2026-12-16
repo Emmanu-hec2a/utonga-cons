@@ -32,14 +32,17 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // If we get a 401 and we are trying to access a protected admin route
-    if (error.response?.status === 401 && window.location.pathname.startsWith('/staff/')) {
-      console.warn('Session expired or unauthorized. Redirecting to login...');
+    // A 401 on a request that carried a token means the stored token is stale
+    // (expired/revoked). Public endpoints ignore a missing token but reject a bad
+    // one, so clear it everywhere, not just on /staff/ pages.
+    const sentToken = !!error.config?.headers?.Authorization;
+    if (error.response?.status === 401 && sentToken) {
       localStorage.removeItem('utonga_staff_token');
       localStorage.removeItem('utonga_staff_user');
+      delete api.defaults.headers.common.Authorization;
 
-      // Only redirect if not already on the login page to avoid loops
-      if (window.location.pathname !== '/staff/login') {
+      // Only staff pages need a redirect to login (and not if already there)
+      if (window.location.pathname.startsWith('/staff/') && window.location.pathname !== '/staff/login') {
         window.location.href = '/staff/login';
       }
     }

@@ -56,7 +56,7 @@
                         ? 'http://localhost:8000'
                         : (window.location.origin.includes('utongaconservation.org')
                             ? 'https://api.utongaconservation.org'
-                            : 'https://utonga-cons.up.railway.app');
+                            : 'https://api.utongaconservation.org');
 
                     await fetch(`${apiBase}/api/donations/${donationId}/status/`);
                 } catch (err) {
